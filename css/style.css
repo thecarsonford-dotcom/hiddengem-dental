@@ -375,7 +375,7 @@ html.no-gl .chap, html:not(.js) .chap { position: relative; opacity: 1; transfor
   .rail { left: 12px; right: 12px; width: auto; bottom: 56px; }
   .chap { padding: 20px; border-radius: 18px; } .chap::before { left: 20px; }
   .chap h2 { font-size: 32px; margin: 10px 0 8px; } .chap > p:not(.chap-k) { font-size: 14.5px; line-height: 1.5; } .chap ul { margin-top: 12px; gap: 6px; } .chap li { font-size: 11.5px; padding: 5px 10px; }
-  .readout { right: auto; left: 16px; top: auto; bottom: 14px; width: 168px; gap: 6px 10px; } .readout b { font-size: 14px; } .readout span { font-size: 11px; }
+  .readout { right: auto; left: 16px; top: auto; bottom: 14px; width: 196px; gap: 6px 10px; } .readout b { font-size: 14px; white-space: nowrap; } .readout span { font-size: 11px; white-space: nowrap; }
   .dots { right: 2px; top: 34%; } .dots span { display: none; } .dots button { height: 22px; }
   .stage-foot { bottom: 16px; } .scroll-hint i { height: 18px; }
   .callout { padding: 6px 9px; } .callout b { font-size: 11.5px; } .callout span { display: none; }

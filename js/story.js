@@ -111,7 +111,7 @@ export function createStory(stage, { reduced, lowPower }) {
   const tmpP = new THREE.Vector3(), tmpT = new THREE.Vector3(), tmpV = new THREE.Vector3(), mood = new THREE.Color();
   const nearest = (target, cur) => target + Math.round((cur - target) / TAU) * TAU;
 
-  function update(c, time, dt, { px, py }) {
+  function update(c, time, dt, { px, py, heroTop = 0.46, railTop = 0.52, bar = 0.08 }) {
     const { W, H } = stage.size(); const aspect = W / H; const portrait = aspect < 0.9;
     const u = (k) => clamp01(c - (k - 0.5));
     const u1 = u(1), u2 = u(2), u3 = u(3), u4 = u(4), u5 = u(5);
@@ -198,7 +198,10 @@ export function createStory(stage, { reduced, lowPower }) {
     tmpT.set(lerp(K0.t[0], K1.t[0], cf), lerp(K0.t[1], K1.t[1], cf), lerp(K0.t[2], K1.t[2], cf));
     const fit = lerp(K0.fit, K1.fit, cf), tall = lerp(K0.tall, K1.tall, cf), tanF = 2 * Math.tan((camera.fov * Math.PI) / 360);
     tmpV.copy(tmpP).sub(tmpT); const dist = tmpV.length();
-    const need = Math.max(fit / (tanF * aspect), tall / (tanF * (portrait ? lerp(0.36, 0.47, ss(0.2, 0.7, c)) : 0.84)));
+    // portrait: the subject lives in the band between the top bar and the copy below it
+    const toChap = ss(0.2, 0.7, c), bandBot = lerp(heroTop, railTop, toChap);
+    const band = Math.min(0.6, Math.max(0.16, bandBot - bar - 0.035));
+    const need = Math.max(fit / (tanF * aspect), tall / (tanF * (portrait ? band : 0.84)));
     tmpV.multiplyScalar((Math.max(dist, need) / dist) * (1 + Math.pow(1 - S.introT, 3) * 0.3));
     tmpV.applyAxisAngle(THREE.Object3D.DEFAULT_UP, -px * 0.07 * calm);
     tmpV.y += -py * 0.25 * calm;
@@ -206,7 +209,7 @@ export function createStory(stage, { reduced, lowPower }) {
 
     /* where the subject sits on screen: right of the copy on desktop, above it on phones */
     const sideways = portrait ? 0 : lerp(0.17, 0.12, ss(0.35, 0.8, c)) * (1 - 0.6 * (ss(3.5, 3.9, c) - ss(5.5, 5.9, c)));
-    const upward = portrait ? lerp(0.235, 0.19, ss(0.2, 0.7, c)) : lerp(0.0, 0.035, ss(0.3, 0.8, c));
+    const upward = portrait ? 0.5 - (bar + bandBot) / 2 : lerp(0.0, 0.035, ss(0.3, 0.8, c));
     camera.setViewOffset(W, H, -sideways * W, upward * H, W, H);
     S.glow.set(0.5 + sideways, 0.5 + upward);
     stage.bgU.uGlow.value.copy(S.glow);

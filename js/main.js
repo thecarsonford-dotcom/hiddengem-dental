@@ -42,11 +42,15 @@ async function boot() {
     return { o, el, line, dot, w: 0 };
   });
 
-  let W = 1, H = 1;
-  function resize() {
-    W = stageEl.clientWidth; H = stageEl.clientHeight; stage.resize(W, H);
+  /* on narrow screens the copy sits under the subject: measure how much of the stage it leaves free,
+     so the camera can fit the tooth into exactly that band whatever the window's shape */
+  let W = 1, H = 1; const lay = { heroTop: 0.46, railTop: 0.52, bar: 0.08 }; const rail = $('#rail'), bar = $('#topbar');
+  function measure() {
+    let tallest = 0; for (const el of chaps) tallest = Math.max(tallest, el.offsetHeight);
+    lay.heroTop = hero.offsetTop / H; lay.railTop = (rail.offsetTop - tallest) / H; lay.bar = bar.offsetHeight / H;
     for (const L of labels) L.w = L.el.offsetWidth;
   }
+  function resize() { W = stageEl.clientWidth; H = stageEl.clientHeight; stage.resize(W, H); measure(); }
   new ResizeObserver(resize).observe(stageEl); resize();
 
   /* ---- scroll ---- */
@@ -133,15 +137,15 @@ async function boot() {
     c += (target - c) * (reduced || pinned != null ? 1 : 1 - Math.exp(-dt * 5.5));
     px += (tx - px) * (1 - Math.exp(-dt * 3)); py += (ty - py) * (1 - Math.exp(-dt * 3));
     story.state.introT = reduced || pinned != null ? 1 : started ? clamp((now - t0) / 3400, 0, 1) : 0;
-    story.update(c, time, dt, { px, py });
+    story.update(c, time, dt, { px, py, ...lay });
     stage.render(); ui();
   }
 
   // first frame compiles the shaders behind the loader
-  readScroll(); story.state.introT = reduced || pinned != null ? 1 : 0; story.update(c, 0, 0.016, { px: 0, py: 0 }); stage.render(); T.firstFrame = performance.now() - T.start;
+  readScroll(); story.state.introT = reduced || pinned != null ? 1 : 0; story.update(c, 0, 0.016, { px: 0, py: 0, ...lay }); stage.render(); T.firstFrame = performance.now() - T.start;
   setLoad(100, 'Ready'); await paint();
   try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]); } catch { /* fonts are optional */ }
-  for (const L of labels) L.w = L.el.offsetWidth;
+  measure();
   html.classList.add('gl-on'); reveal(); T.revealed = performance.now() - T.start;
   started = true; t0 = performance.now(); last = t0; requestAnimationFrame(frame);
 
