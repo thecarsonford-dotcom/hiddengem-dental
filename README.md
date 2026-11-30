@@ -60,8 +60,10 @@ cubes when the page loads (about a second), so there are no model files to host 
 2. **Hours.** Edit the `HOURS` table at the top of `js/site.js`, the table in `index.html`
    (`#hours`), the footer, and the JSON-LD block in the `<head>`. The "open now" pill uses the
    office's time zone (America/New_York).
-3. **Domain.** `index.html` uses `https://www.hiddengemdental.com/` for the canonical URL and the
-   link-preview image. Change those if the site launches on another address first.
+3. **Domain.** The site is live at https://hiddengem-dental.onrender.com/. In `index.html` the
+   link-preview tags (`og:url`, `og:image`, `twitter:image`, the JSON-LD `image`) point there, while
+   the canonical URL already points at `https://www.hiddengemdental.com/`. When the real domain is
+   moved to this site, change the four link-preview URLs to match it.
 
 ## Where the content came from
 
