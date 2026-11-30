@@ -1,0 +1,16 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hiddengem-site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["tools/serve.py", "8741"],
+      "port": 8741
+    },
+    {
+      "name": "hiddengem-attach",
+      "url": "http://localhost:8741",
+      "port": 8741
+    }
+  ]
+}
